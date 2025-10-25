@@ -1,0 +1,9 @@
+Change Component Footprint: Designator=J103 Old Footprint=TE_640457-9 New Footprint=JST_S9B-XH-A(LF)(SN)
+Change Component Comment : Designator=J103 Old Comment=640457-9 New Comment=S9B-XH-A(LF)(SN)
+Change component parameters: Designator = "J103" ("J103"); Footprint = "TE_640457-9"; UniqueID = "\JAWEVEXI" ("\JAWEVEXI")
+Change component parameters (AddParameter): Name = "Availability"; Value = "Unavailable"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "MF"; Value = ""; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "MP"; Value = "S9B-XH-A(LF)(SN)"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "None"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Price"; Value = "None"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"

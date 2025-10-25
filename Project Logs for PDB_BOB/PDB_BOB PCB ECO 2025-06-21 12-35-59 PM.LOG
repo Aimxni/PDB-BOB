@@ -1,0 +1,86 @@
+Added Component: Designator=J1(3X1 CON)
+Added Component: Designator=J3(3X1 CON)
+Added Component: Designator=J4(3X1 CON)
+Added Component: Designator=J6(CN9_15X2_PADS)
+Added Component: Designator=J7(CN7_10X2_PADS)
+Added Component: Designator=J8(282837-2_TYC)
+Add component (AddParameter): Name = "Mfr_Name"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "RefDes"; Value = "RefDes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Type"; Value = "Type"; VariantName = "[No Variations]"
+Added Component: Designator=J9(282837-2_TYC)
+Add component (AddParameter): Name = "Mfr_Name"; Value = "TE Connectivity"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "RefDes"; Value = "RefDes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Type"; Value = "Type"; VariantName = "[No Variations]"
+Added Component: Designator=J10(CN10_17X2_PADS)
+Add component: Footprint Not Found SIR106DPT1RE3
+Add component: Footprint Not Found SIR106DPT1RE3
+Add component: Footprint Not Found WSL3637_VIS
+Added Component: Designator=(CN8_8X2_PADS)
+Added Pin To Net: NetName=3V3 Pin=-3
+Added Pin To Net: NetName=5VIN Pin=-5
+Added Pin To Net: NetName=GND Pin=-11
+Added Pin To Net: NetName=GND Pin=-13
+Added Pin To Net: NetName=12VIN Pin=-15
+Added Pin To Net: NetName=SCL(BMS) Pin=J1-1
+Added Pin To Net: NetName=SDA(BMS) Pin=J1-2
+Added Pin To Net: NetName=GND Pin=J1-3
+Added Pin To Net: NetName=SCL(Current Sense) Pin=J3-1
+Added Pin To Net: NetName=SDA(Current Sense) Pin=J3-2
+Added Pin To Net: NetName=GND Pin=J3-3
+Added Pin To Net: NetName=CANL Pin=J4-1
+Added Pin To Net: NetName=CANH Pin=J4-2
+Added Pin To Net: NetName=GND Pin=J4-3
+Added Pin To Net: NetName=T1(ADC) Pin=J6-1
+Added Pin To Net: NetName=T2(ADC) Pin=J6-3
+Added Pin To Net: NetName=ALERT Pin=J6-5
+Added Pin To Net: NetName=SCL(Current Sense) Pin=J6-19
+Added Pin To Net: NetName=SDA(Current Sense) Pin=J6-21
+Added Pin To Net: NetName=GND Pin=J6-23
+Added Pin To Net: NetName=CAN_RX_3.3V Pin=J6-25
+Added Pin To Net: NetName=CAN_TX_3.3V Pin=J6-27
+Added Pin To Net: NetName=SCL(BMS) Pin=J7-2
+Added Pin To Net: NetName=SDA(BMS) Pin=J7-4
+Added Pin To Net: NetName=GND Pin=J7-8
+Added Pin To Net: NetName=GND Pin=J8-1
+Added Pin To Net: NetName=12VIN Pin=J8-2
+Added Pin To Net: NetName=GND Pin=J9-1
+Added Pin To Net: NetName=NetJ9_2 Pin=J9-2
+Added Pin To Net: NetName=GND Pin=J11-8
+Add Pin To Net: Unknown Pin: Pin Q1-1
+Add Pin To Net: Unknown Pin: Pin Q1-2
+Add Pin To Net: Unknown Pin: Pin Q1-3
+Add Pin To Net: Unknown Pin: Pin Q1-4
+Add Pin To Net: Unknown Pin: Pin Q1-5
+Add Pin To Net: Unknown Pin: Pin Q1-6
+Add Pin To Net: Unknown Pin: Pin Q1-7
+Add Pin To Net: Unknown Pin: Pin Q1-8
+Add Pin To Net: Unknown Pin: Pin Q1-9
+Add Pin To Net: Unknown Pin: Pin Q1-10
+Add Pin To Net: Unknown Pin: Pin Q1-11
+Add Pin To Net: Unknown Pin: Pin Q2-1
+Add Pin To Net: Unknown Pin: Pin Q2-2
+Add Pin To Net: Unknown Pin: Pin Q2-3
+Add Pin To Net: Unknown Pin: Pin Q2-4
+Add Pin To Net: Unknown Pin: Pin Q2-5
+Add Pin To Net: Unknown Pin: Pin Q2-6
+Add Pin To Net: Unknown Pin: Pin Q2-7
+Add Pin To Net: Unknown Pin: Pin Q2-8
+Add Pin To Net: Unknown Pin: Pin Q2-9
+Add Pin To Net: Unknown Pin: Pin Q2-10
+Add Pin To Net: Unknown Pin: Pin Q2-11
+Add Pin To Net: Unknown Pin: Pin RSENSE1-1
+Add Pin To Net: Unknown Pin: Pin RSENSE1-2
+Add Pin To Net: Unknown Pin: Pin RSENSE1-3
+Add Pin To Net: Unknown Pin: Pin RSENSE1-4
+Added Member To Class: ClassName=PDB_BOB Member=Component J1 CN 3PIN
+Added Member To Class: ClassName=PDB_BOB Member=Component J3 CN 3PIN
+Added Member To Class: ClassName=PDB_BOB Member=Component J4 CN 3PIN
+Added Member To Class: ClassName=PDB_BOB Member=Component J6 CN9 CONN HDR 30POS
+Added Member To Class: ClassName=PDB_BOB Member=Component J7 CN7 CONN HDR 20POS
+Added Member To Class: ClassName=Protection Circuit Member=Component J8 282837-2
+Added Member To Class: ClassName=Protection Circuit Member=Component J9 282837-2
+Added Member To Class: ClassName=PDB_BOB Member=Component J10 CN10 CONN HDR 34POS
+Add Class Member: Failed to add class member : Component Q1 SIR870BDP-T1-RE3
+Add Class Member: Failed to add class member : Component Q2 SIR870BDP-T1-RE3
+Add Class Member: Failed to add class member : Component RSENSE1 WSL36373L600FEA
+Added Member To Class: ClassName=PDB_BOB Member=Component  CN8 CONN HDR 16POS

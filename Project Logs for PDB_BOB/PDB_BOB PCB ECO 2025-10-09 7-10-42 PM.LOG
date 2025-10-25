@@ -1,0 +1,8 @@
+Removed Pin From Net: NetName=CANH Pin=J106-1
+Removed Pin From Net: NetName=CANL Pin=J106-2
+Removed Pin From Net: NetName=CANL Pin=P101-2
+Removed Pin From Net: NetName=CANH Pin=P101-3
+Added Pin To Net: NetName=CANL Pin=J106-1
+Added Pin To Net: NetName=CANH Pin=J106-2
+Added Pin To Net: NetName=CANH Pin=P101-2
+Added Pin To Net: NetName=CANL Pin=P101-3

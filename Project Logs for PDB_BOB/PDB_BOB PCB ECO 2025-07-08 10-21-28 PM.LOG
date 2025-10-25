@@ -1,0 +1,11 @@
+Removed Pin From Net: NetName=SCL(BMS) Pin=J7-2
+Removed Pin From Net: NetName=SDA(BMS) Pin=J7-4
+Add component: Footprint Not Found 61900319521
+Added Pin To Net: NetName=SCL(BMS) Pin=J1-9
+Added Pin To Net: NetName=SDA(BMS) Pin=J1-11
+Added Pin To Net: NetName=12VIN Pin=J4-8
+Add Pin To Net: Unknown Pin: Pin P1-1
+Add Pin To Net: Unknown Pin: Pin P1-2
+Add Pin To Net: Unknown Pin: Pin P1-3
+Added Member To Class: ClassName=PDB_BOB Member=Component J1 CN9 CONN HDR 30POS
+Add Class Member: Failed to add class member : Component P1 61900319521

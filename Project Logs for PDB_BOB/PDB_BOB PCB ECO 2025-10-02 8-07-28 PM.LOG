@@ -1,0 +1,4 @@
+Removed Pin From Net: NetName=12VIN_PROT Pin=J201-1
+Removed Pin From Net: NetName=GND Pin=J201-2
+Removed Pin From Net: NetName=DNP Pin=R206-1
+Added Pin To Net: NetName=GND Pin=J201-1

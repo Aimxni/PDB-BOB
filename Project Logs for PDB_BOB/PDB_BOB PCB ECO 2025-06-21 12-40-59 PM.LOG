@@ -1,0 +1,51 @@
+Removed Member From Class: ClassName=PDB_BOB Member=J10
+Removed Member From Class: ClassName=PDB_BOB Member=J11
+Change Component Designator: OldDesignator= NewDesignator=1
+Change Component Designator: OldDesignator=J1 NewDesignator=J2
+Change Component Designator: OldDesignator=J4 NewDesignator=J6
+Change Component Designator: OldDesignator=J5 NewDesignator=J8
+Change Component Designator: OldDesignator=J6 NewDesignator=J1
+Change Component Designator: OldDesignator=J8 NewDesignator=J9
+Change Component Designator: OldDesignator=J9 NewDesignator=J10
+Change Component Designator: OldDesignator=J10 NewDesignator=J5
+Change Component Designator: OldDesignator=J11 NewDesignator=J4
+Change Component Designator: OldDesignator=U3 NewDesignator=U2
+Add component: Footprint Not Found SIR106DPT1RE3
+Add component: Footprint Not Found SIR106DPT1RE3
+Added Component: Designator=RSENSE1(WSL3637_VIS)
+Add component (AddParameter): Name = "Mfr_Name"; Value = "Vishay"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "RefDes"; Value = "RefDes"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Type"; Value = "Type"; VariantName = "[No Variations]"
+Add Pin To Net: Unknown Pin: Pin Q1-1
+Add Pin To Net: Unknown Pin: Pin Q1-2
+Add Pin To Net: Unknown Pin: Pin Q1-3
+Add Pin To Net: Unknown Pin: Pin Q1-4
+Add Pin To Net: Unknown Pin: Pin Q1-5
+Add Pin To Net: Unknown Pin: Pin Q1-6
+Add Pin To Net: Unknown Pin: Pin Q1-7
+Add Pin To Net: Unknown Pin: Pin Q1-8
+Add Pin To Net: Unknown Pin: Pin Q1-9
+Add Pin To Net: Unknown Pin: Pin Q1-10
+Add Pin To Net: Unknown Pin: Pin Q1-11
+Add Pin To Net: Unknown Pin: Pin Q2-1
+Add Pin To Net: Unknown Pin: Pin Q2-2
+Add Pin To Net: Unknown Pin: Pin Q2-3
+Add Pin To Net: Unknown Pin: Pin Q2-4
+Add Pin To Net: Unknown Pin: Pin Q2-5
+Add Pin To Net: Unknown Pin: Pin Q2-6
+Add Pin To Net: Unknown Pin: Pin Q2-7
+Add Pin To Net: Unknown Pin: Pin Q2-8
+Add Pin To Net: Unknown Pin: Pin Q2-9
+Add Pin To Net: Unknown Pin: Pin Q2-10
+Add Pin To Net: Unknown Pin: Pin Q2-11
+Added Pin To Net: NetName=NetRSENSE1_2 Pin=RSENSE1-2
+Added Pin To Net: NetName=SENSE Pin=RSENSE1-3
+Added Pin To Net: NetName=NetQ2_5 Pin=RSENSE1-4
+Added Pin To Net: NetName=NetJ10_2 Pin=J10-2
+Added Pin To Net: NetName=NetJ10_2 Pin=RSENSE1-1
+Added Net: Name=NetJ10_2
+Added Member To Class: ClassName=PDB_BOB Member=Component J2 CN 3PIN
+Added Member To Class: ClassName=PDB_BOB Member=Component J8 440054-3
+Add Class Member: Failed to add class member : Component Q1 SIR870BDP-T1-RE3
+Add Class Member: Failed to add class member : Component Q2 SIR870BDP-T1-RE3
+Added Member To Class: ClassName=Protection Circuit Member=Component RSENSE1 WSL36373L600FEA

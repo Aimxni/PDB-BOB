@@ -1,0 +1,13 @@
+Add component: Footprint Not Found 61900319521
+Added Pin To Net: NetName=12VIN Pin=C14-1
+Added Pin To Net: NetName=5VIN Pin=C18-1
+Added Pin To Net: NetName=5VIN Pin=C19-1
+Added Pin To Net: NetName=5VIN Pin=C20-1
+Added Pin To Net: NetName=5VIN Pin=L1-2
+Add Pin To Net: Unknown Pin: Pin P1-1
+Add Pin To Net: Unknown Pin: Pin P1-2
+Add Pin To Net: Unknown Pin: Pin P1-3
+Added Pin To Net: NetName=5VIN Pin=R12-2
+Added Pin To Net: NetName=12VIN Pin=U4-2
+Added Pin To Net: NetName=12VIN Pin=U4-3
+Add Class Member: Failed to add class member : Component P1 61900319521

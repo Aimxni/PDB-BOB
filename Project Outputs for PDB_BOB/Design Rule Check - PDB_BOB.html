@@ -1,0 +1,493 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD25\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">2025-10-18</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">2:52:50 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc" class="file"><acronym title="C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc">C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">51</td></tr>
+</table>
+</td>
+</table><a name="IDSAZ0LAUIPVOTHAVREFYN2YOBUO0KVOP235XVFSFQJXTCDJWPOP0P"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDZP5UO2NJUEHSCAFZWDY03DCSVLEHUWLAGZ3WVBIQWZ5IIRMYLTEI">Clearance Constraint (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">51</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDV132ZEBHVJJND3CBEMAREYQEMPFHVC4H52Q0BBC14VUZLGCZN13O">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDN2O15NW2FQKPPXD2ILPUUSQLFQIUPRNHRSGQLCLDXAH5VSEUPEO">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDS2VH5FIIQ0TWD5BCRRYIO4FRZKJVCWIIDJAYBLQTSYK0EMOQ4T">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDV4KWQUNQQEKUHFCUTKHWLDYZRN3W1VA2GXGY3AKS1BCGW31OWGWO">Width Constraint (Min=0.254mm) (Max=0.254mm) (Preferred=0.254mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID2VBEHHFSTHUMGPKZNS2QX3AB3LUZNQF4JV4UNTHSRZFTN2O4O1EJ">Width Constraint (Min=0.127mm) (Max=2.54mm) (Preferred=0.254mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDVPYPHLABIE4EOQEETXBYVIBORCRO4KQEVQRUKEB1QRQWSBKU3ZWN">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDV4H3LOJBANQJDELJYBXHBPUYPDC2N1JEWL4TMCGIWTWU1MJ2T1EJ">Power Plane Connect Rule(Direct Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID3PI5S1VFBMT1HQLB4HAPUCEJIGPG3CO4SDNKQHPDUDVHNCYDYDPI">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (DNP)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDZEVNCWT4HPHRO2STJL2QFCDJ1DGQ01CEO22CC0BZEI5J5M2ZDBCP">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID1LURDDY15XOSJ34AHXTZ2AWUPKPA2F4D1SKQD0LWCX3TBV1QFYM">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDHASUWY2PACYKNT2XH2DGDC3LWM02V11WRUFN3YJO4SWEUFY5IAXC">Minimum Solder Mask Sliver (Gap=0.025mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDVRJTDNNWZK1FJN4G15X2YQZH0JMWRZOJSBH1GBBZL1WAR1TMQT2F">Silk To Solder Mask (Clearance=0.152mm) (IsPad),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDOXPIXY3HBJDUGR45EQKLTL5IJCXVZ0BPAJPPTRGZMIYGPLB0KBOH">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID0T0SHP13JP3SI0MIGOPRQYVZZHBDYPW3JRMS3SFOGCLXTTDS3V3P">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDHIUD5AGCGDWSJYCJFINGRACRPHDEA5N5G3GNM3GEG505JXSBH1AD">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">51</td>
+</tr>
+</table><br><a name="IDZP5UO2NJUEHSCAFZWDY03DCSVLEHUWLAGZ3WVBIQWZ5IIRMYLTEI"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Clearance Constraint (Gap=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2207.136mil|Location2.X=2218.386mil|Location1.Y=4201.068mil|Location2.Y=4212.318mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2207.136mil|Location2.X=2218.386mil|Location1.Y=4201.068mil|Location2.Y=4212.318mil|Absolute=True">Clearance Constraint: (0.188mm &lt; 0.254mm) Between Pad U200-1(30.04mm,81.7mm) on Top Layer And Pad U200-2(30.04mm,81.2mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2140.829mil|Location2.X=2152.079mil|Location1.Y=4201.225mil|Location2.Y=4212.475mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2140.829mil|Location2.X=2152.079mil|Location1.Y=4201.225mil|Location2.Y=4212.475mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.254mm) Between Pad U200-1(30.04mm,81.7mm) on Top Layer And Track (25.963mm,81.237mm)(29.67mm,81.237mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2162.468mil|Location2.X=2173.718mil|Location1.Y=4201.225mil|Location2.Y=4212.475mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2162.468mil|Location2.X=2173.718mil|Location1.Y=4201.225mil|Location2.Y=4212.475mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.254mm) Between Pad U200-1(30.04mm,81.7mm) on Top Layer And Track (29.67mm,81.237mm)(29.707mm,81.2mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2163.934mil|Location2.X=2175.184mil|Location1.Y=4200.492mil|Location2.Y=4211.742mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2163.934mil|Location2.X=2175.184mil|Location1.Y=4200.492mil|Location2.Y=4211.742mil|Absolute=True">Clearance Constraint: (0.217mm &lt; 0.254mm) Between Pad U200-1(30.04mm,81.7mm) on Top Layer And Track (29.707mm,81.2mm)(29.85mm,81.2mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2317.047mil|Location2.X=2328.297mil|Location1.Y=4201.068mil|Location2.Y=4212.318mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2317.047mil|Location2.X=2328.297mil|Location1.Y=4201.068mil|Location2.Y=4212.318mil|Absolute=True">Clearance Constraint: (0.188mm &lt; 0.254mm) Between Pad U200-10(34.36mm,81.7mm) on Top Layer And Pad U200-9(34.36mm,81.2mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2308.679mil|Location2.X=2319.929mil|Location1.Y=4210.91mil|Location2.Y=4222.16mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2308.679mil|Location2.X=2319.929mil|Location1.Y=4210.91mil|Location2.Y=4222.16mil|Absolute=True">Clearance Constraint: (0.113mm &lt; 0.254mm) Between Pad U200-10(34.36mm,81.7mm) on Top Layer And Track (33.2mm,79.853mm)(33.2mm,84.7mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2377.203mil|Location2.X=2388.453mil|Location1.Y=4200.492mil|Location2.Y=4211.742mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2377.203mil|Location2.X=2388.453mil|Location1.Y=4200.492mil|Location2.Y=4211.742mil|Absolute=True">Clearance Constraint: (0.217mm &lt; 0.254mm) Between Pad U200-10(34.36mm,81.7mm) on Top Layer And Track (34.85mm,81.2mm)(36.495mm,81.2mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.98mil|Location2.X=2158.23mil|Location1.Y=4181.383mil|Location2.Y=4192.633mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.98mil|Location2.X=2158.23mil|Location1.Y=4181.383mil|Location2.Y=4192.633mil|Absolute=True">Clearance Constraint: (0.188mm &lt; 0.254mm) Between Pad U200-2(30.04mm,81.2mm) on Top Layer And Pad U200-3(30.04mm,80.7mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.418mil|Location2.X=2157.668mil|Location1.Y=4180.808mil|Location2.Y=4192.058mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.418mil|Location2.X=2157.668mil|Location1.Y=4180.808mil|Location2.Y=4192.058mil|Absolute=True">Clearance Constraint: (0.217mm &lt; 0.254mm) Between Pad U200-2(30.04mm,81.2mm) on Top Layer And Track (25.9mm,80.7mm)(29.249mm,80.7mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.938mil|Location2.X=2158.188mil|Location1.Y=4181.299mil|Location2.Y=4192.549mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.938mil|Location2.X=2158.188mil|Location1.Y=4181.299mil|Location2.Y=4192.549mil|Absolute=True">Clearance Constraint: (0.192mm &lt; 0.254mm) Between Pad U200-2(30.04mm,81.2mm) on Top Layer And Track (29.249mm,80.7mm)(29.274mm,80.725mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.98mil|Location2.X=2158.23mil|Location1.Y=4181.299mil|Location2.Y=4192.549mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.98mil|Location2.X=2158.23mil|Location1.Y=4181.299mil|Location2.Y=4192.549mil|Absolute=True">Clearance Constraint: (0.192mm &lt; 0.254mm) Between Pad U200-2(30.04mm,81.2mm) on Top Layer And Track (29.274mm,80.725mm)(29.6mm,80.725mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2177.446mil|Location2.X=2188.696mil|Location1.Y=4201.683mil|Location2.Y=4212.933mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2177.446mil|Location2.X=2188.696mil|Location1.Y=4201.683mil|Location2.Y=4212.933mil|Absolute=True">Clearance Constraint: (0.219mm &lt; 0.254mm) Between Pad U200-2(30.04mm,81.2mm) on Top Layer And Track (30.05mm,81.975mm)(30.05mm,83.101mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.98mil|Location2.X=2158.23mil|Location1.Y=4161.698mil|Location2.Y=4172.948mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.98mil|Location2.X=2158.23mil|Location1.Y=4161.698mil|Location2.Y=4172.948mil|Absolute=True">Clearance Constraint: (0.188mm &lt; 0.254mm) Between Pad U200-3(30.04mm,80.7mm) on Top Layer And Pad U200-4(30.04mm,80.2mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.98mil|Location2.X=2158.23mil|Location1.Y=4160.965mil|Location2.Y=4172.215mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.98mil|Location2.X=2158.23mil|Location1.Y=4160.965mil|Location2.Y=4172.215mil|Absolute=True">Clearance Constraint: (0.225mm &lt; 0.254mm) Between Pad U200-3(30.04mm,80.7mm) on Top Layer And Track (28.511mm,80.192mm)(29.467mm,80.192mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2155.792mil|Location2.X=2167.042mil|Location1.Y=4161.614mil|Location2.Y=4172.864mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2155.792mil|Location2.X=2167.042mil|Location1.Y=4161.614mil|Location2.Y=4172.864mil|Absolute=True">Clearance Constraint: (0.192mm &lt; 0.254mm) Between Pad U200-3(30.04mm,80.7mm) on Top Layer And Track (29.467mm,80.192mm)(29.5mm,80.225mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2163.934mil|Location2.X=2175.184mil|Location1.Y=4181.958mil|Location2.Y=4193.208mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2163.934mil|Location2.X=2175.184mil|Location1.Y=4181.958mil|Location2.Y=4193.208mil|Absolute=True">Clearance Constraint: (0.217mm &lt; 0.254mm) Between Pad U200-3(30.04mm,80.7mm) on Top Layer And Track (29.67mm,81.237mm)(29.707mm,81.2mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2163.934mil|Location2.X=2175.184mil|Location1.Y=4181.958mil|Location2.Y=4193.208mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2163.934mil|Location2.X=2175.184mil|Location1.Y=4181.958mil|Location2.Y=4193.208mil|Absolute=True">Clearance Constraint: (0.217mm &lt; 0.254mm) Between Pad U200-3(30.04mm,80.7mm) on Top Layer And Track (29.707mm,81.2mm)(29.85mm,81.2mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.98mil|Location2.X=2158.23mil|Location1.Y=4142.013mil|Location2.Y=4153.263mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.98mil|Location2.X=2158.23mil|Location1.Y=4142.013mil|Location2.Y=4153.263mil|Absolute=True">Clearance Constraint: (0.188mm &lt; 0.254mm) Between Pad U200-4(30.04mm,80.2mm) on Top Layer And Pad U200-5(30.04mm,79.7mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.418mil|Location2.X=2157.668mil|Location1.Y=4162.273mil|Location2.Y=4173.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.418mil|Location2.X=2157.668mil|Location1.Y=4162.273mil|Location2.Y=4173.523mil|Absolute=True">Clearance Constraint: (0.217mm &lt; 0.254mm) Between Pad U200-4(30.04mm,80.2mm) on Top Layer And Track (25.9mm,80.7mm)(29.249mm,80.7mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.418mil|Location2.X=2157.668mil|Location1.Y=4162.273mil|Location2.Y=4173.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.418mil|Location2.X=2157.668mil|Location1.Y=4162.273mil|Location2.Y=4173.523mil|Absolute=True">Clearance Constraint: (0.217mm &lt; 0.254mm) Between Pad U200-4(30.04mm,80.2mm) on Top Layer And Track (29.249mm,80.7mm)(29.274mm,80.725mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.98mil|Location2.X=2158.23mil|Location1.Y=4162.766mil|Location2.Y=4174.016mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.98mil|Location2.X=2158.23mil|Location1.Y=4162.766mil|Location2.Y=4174.016mil|Absolute=True">Clearance Constraint: (0.242mm &lt; 0.254mm) Between Pad U200-4(30.04mm,80.2mm) on Top Layer And Track (29.274mm,80.725mm)(29.6mm,80.725mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2177.137mil|Location2.X=2188.387mil|Location1.Y=4140.945mil|Location2.Y=4152.195mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2177.137mil|Location2.X=2188.387mil|Location1.Y=4140.945mil|Location2.Y=4152.195mil|Absolute=True">Clearance Constraint: (0.242mm &lt; 0.254mm) Between Pad U200-4(30.04mm,80.2mm) on Top Layer And Track (30.042mm,79.675mm)(30.05mm,79.675mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2177.058mil|Location2.X=2188.308mil|Location1.Y=4140.906mil|Location2.Y=4152.156mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2177.058mil|Location2.X=2188.308mil|Location1.Y=4140.906mil|Location2.Y=4152.156mil|Absolute=True">Clearance Constraint: (0.244mm &lt; 0.254mm) Between Pad U200-4(30.04mm,80.2mm) on Top Layer And Track (30.04mm,77.56mm)(30.04mm,79.673mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2177.137mil|Location2.X=2188.387mil|Location1.Y=4140.945mil|Location2.Y=4152.195mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2177.137mil|Location2.X=2188.387mil|Location1.Y=4140.945mil|Location2.Y=4152.195mil|Absolute=True">Clearance Constraint: (0.242mm &lt; 0.254mm) Between Pad U200-4(30.04mm,80.2mm) on Top Layer And Track (30.04mm,79.673mm)(30.042mm,79.675mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.98mil|Location2.X=2158.23mil|Location1.Y=4142.431mil|Location2.Y=4153.681mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2146.98mil|Location2.X=2158.23mil|Location1.Y=4142.431mil|Location2.Y=4153.681mil|Absolute=True">Clearance Constraint: (0.209mm &lt; 0.254mm) Between Pad U200-5(30.04mm,79.7mm) on Top Layer And Track (28.511mm,80.192mm)(29.467mm,80.192mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2154.493mil|Location2.X=2165.743mil|Location1.Y=4142.431mil|Location2.Y=4153.681mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2154.493mil|Location2.X=2165.743mil|Location1.Y=4142.431mil|Location2.Y=4153.681mil|Absolute=True">Clearance Constraint: (0.209mm &lt; 0.254mm) Between Pad U200-5(30.04mm,79.7mm) on Top Layer And Track (29.467mm,80.192mm)(29.5mm,80.225mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2317.047mil|Location2.X=2328.297mil|Location1.Y=4142.013mil|Location2.Y=4153.263mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2317.047mil|Location2.X=2328.297mil|Location1.Y=4142.013mil|Location2.Y=4153.263mil|Absolute=True">Clearance Constraint: (0.188mm &lt; 0.254mm) Between Pad U200-6(34.36mm,79.7mm) on Top Layer And Pad U200-7(34.36mm,80.2mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2317.047mil|Location2.X=2328.297mil|Location1.Y=4161.698mil|Location2.Y=4172.948mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2317.047mil|Location2.X=2328.297mil|Location1.Y=4161.698mil|Location2.Y=4172.948mil|Absolute=True">Clearance Constraint: (0.188mm &lt; 0.254mm) Between Pad U200-7(34.36mm,80.2mm) on Top Layer And Pad U200-8(34.36mm,80.7mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2308.679mil|Location2.X=2319.929mil|Location1.Y=4151.855mil|Location2.Y=4163.105mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2308.679mil|Location2.X=2319.929mil|Location1.Y=4151.855mil|Location2.Y=4163.105mil|Absolute=True">Clearance Constraint: (0.113mm &lt; 0.254mm) Between Pad U200-7(34.36mm,80.2mm) on Top Layer And Track (33.2mm,79.853mm)(33.2mm,84.7mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2309.333mil|Location2.X=2323.439mil|Location1.Y=4141.384mil|Location2.Y=4155.391mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2309.333mil|Location2.X=2323.439mil|Location1.Y=4141.384mil|Location2.Y=4155.391mil|Absolute=True">Clearance Constraint: (0.242mm &lt; 0.254mm) Between Pad U200-7(34.36mm,80.2mm) on Top Layer And Track (33.2mm,79.853mm)(33.349mm,79.705mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2317.047mil|Location2.X=2328.297mil|Location1.Y=4141.529mil|Location2.Y=4152.779mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2317.047mil|Location2.X=2328.297mil|Location1.Y=4141.529mil|Location2.Y=4152.779mil|Absolute=True">Clearance Constraint: (0.212mm &lt; 0.254mm) Between Pad U200-7(34.36mm,80.2mm) on Top Layer And Track (33.349mm,79.705mm)(34.355mm,79.705mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2346.941mil|Location2.X=2358.191mil|Location1.Y=4141.529mil|Location2.Y=4152.779mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2346.941mil|Location2.X=2358.191mil|Location1.Y=4141.529mil|Location2.Y=4152.779mil|Absolute=True">Clearance Constraint: (0.212mm &lt; 0.254mm) Between Pad U200-7(34.36mm,80.2mm) on Top Layer And Track (34.355mm,79.705mm)(34.36mm,79.7mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2347.565mil|Location2.X=2358.815mil|Location1.Y=4162.053mil|Location2.Y=4173.303mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2347.565mil|Location2.X=2358.815mil|Location1.Y=4162.053mil|Location2.Y=4173.303mil|Absolute=True">Clearance Constraint: (0.206mm &lt; 0.254mm) Between Pad U200-7(34.36mm,80.2mm) on Top Layer And Track (34.36mm,80.7mm)(34.371mm,80.689mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2377.203mil|Location2.X=2388.453mil|Location1.Y=4162.053mil|Location2.Y=4173.303mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2377.203mil|Location2.X=2388.453mil|Location1.Y=4162.053mil|Location2.Y=4173.303mil|Absolute=True">Clearance Constraint: (0.206mm &lt; 0.254mm) Between Pad U200-7(34.36mm,80.2mm) on Top Layer And Track (34.371mm,80.689mm)(35.176mm,80.689mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2378.588mil|Location2.X=2396.919mil|Location1.Y=4161.776mil|Location2.Y=4173.026mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2378.588mil|Location2.X=2396.919mil|Location1.Y=4161.776mil|Location2.Y=4173.026mil|Absolute=True">Clearance Constraint: (0.196mm &lt; 0.254mm) Between Pad U200-7(34.36mm,80.2mm) on Top Layer And Track (35.176mm,80.689mm)(35.19mm,80.675mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2378.588mil|Location2.X=2396.919mil|Location1.Y=4161.776mil|Location2.Y=4173.026mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2378.588mil|Location2.X=2396.919mil|Location1.Y=4161.776mil|Location2.Y=4173.026mil|Absolute=True">Clearance Constraint: (0.196mm &lt; 0.254mm) Between Pad U200-7(34.36mm,80.2mm) on Top Layer And Track (35.19mm,80.675mm)(37.675mm,80.675mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2317.047mil|Location2.X=2328.297mil|Location1.Y=4181.383mil|Location2.Y=4192.633mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2317.047mil|Location2.X=2328.297mil|Location1.Y=4181.383mil|Location2.Y=4192.633mil|Absolute=True">Clearance Constraint: (0.188mm &lt; 0.254mm) Between Pad U200-8(34.36mm,80.7mm) on Top Layer And Pad U200-9(34.36mm,81.2mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2308.679mil|Location2.X=2319.929mil|Location1.Y=4171.54mil|Location2.Y=4182.79mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2308.679mil|Location2.X=2319.929mil|Location1.Y=4171.54mil|Location2.Y=4182.79mil|Absolute=True">Clearance Constraint: (0.113mm &lt; 0.254mm) Between Pad U200-8(34.36mm,80.7mm) on Top Layer And Track (33.2mm,79.853mm)(33.2mm,84.7mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2377.203mil|Location2.X=2388.453mil|Location1.Y=4181.958mil|Location2.Y=4193.208mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2377.203mil|Location2.X=2388.453mil|Location1.Y=4181.958mil|Location2.Y=4193.208mil|Absolute=True">Clearance Constraint: (0.217mm &lt; 0.254mm) Between Pad U200-8(34.36mm,80.7mm) on Top Layer And Track (34.85mm,81.2mm)(36.495mm,81.2mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2308.679mil|Location2.X=2319.929mil|Location1.Y=4191.225mil|Location2.Y=4202.475mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2308.679mil|Location2.X=2319.929mil|Location1.Y=4191.225mil|Location2.Y=4202.475mil|Absolute=True">Clearance Constraint: (0.113mm &lt; 0.254mm) Between Pad U200-9(34.36mm,81.2mm) on Top Layer And Track (33.2mm,79.853mm)(33.2mm,84.7mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2347.125mil|Location2.X=2358.375mil|Location1.Y=4180.807mil|Location2.Y=4192.057mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2347.125mil|Location2.X=2358.375mil|Location1.Y=4180.807mil|Location2.Y=4192.057mil|Absolute=True">Clearance Constraint: (0.217mm &lt; 0.254mm) Between Pad U200-9(34.36mm,81.2mm) on Top Layer And Track (34.36mm,80.7mm)(34.371mm,80.689mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2347.125mil|Location2.X=2358.375mil|Location1.Y=4201.643mil|Location2.Y=4212.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2347.125mil|Location2.X=2358.375mil|Location1.Y=4201.643mil|Location2.Y=4212.893mil|Absolute=True">Clearance Constraint: (0.217mm &lt; 0.254mm) Between Pad U200-9(34.36mm,81.2mm) on Top Layer And Track (34.36mm,81.7mm)(35.124mm,81.7mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2377.203mil|Location2.X=2388.453mil|Location1.Y=4180.587mil|Location2.Y=4191.837mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2377.203mil|Location2.X=2388.453mil|Location1.Y=4180.587mil|Location2.Y=4191.837mil|Absolute=True">Clearance Constraint: (0.228mm &lt; 0.254mm) Between Pad U200-9(34.36mm,81.2mm) on Top Layer And Track (34.371mm,80.689mm)(35.176mm,80.689mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2377.203mil|Location2.X=2388.453mil|Location1.Y=4201.643mil|Location2.Y=4212.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2377.203mil|Location2.X=2388.453mil|Location1.Y=4201.643mil|Location2.Y=4212.893mil|Absolute=True">Clearance Constraint: (0.217mm &lt; 0.254mm) Between Pad U200-9(34.36mm,81.2mm) on Top Layer And Track (35.124mm,81.7mm)(35.8mm,82.376mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2378.296mil|Location2.X=2389.546mil|Location1.Y=4180.59mil|Location2.Y=4191.84mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2378.296mil|Location2.X=2389.546mil|Location1.Y=4180.59mil|Location2.Y=4191.84mil|Absolute=True">Clearance Constraint: (0.231mm &lt; 0.254mm) Between Pad U200-9(34.36mm,81.2mm) on Top Layer And Track (35.176mm,80.689mm)(35.19mm,80.675mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2378.581mil|Location2.X=2389.831mil|Location1.Y=4180.32mil|Location2.Y=4191.57mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2378.581mil|Location2.X=2389.831mil|Location1.Y=4180.32mil|Location2.Y=4191.57mil|Absolute=True">Clearance Constraint: (0.246mm &lt; 0.254mm) Between Pad U200-9(34.36mm,81.2mm) on Top Layer And Track (35.19mm,80.675mm)(37.675mm,80.675mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2155.792mil|Location2.X=2167.042mil|Location1.Y=4162.682mil|Location2.Y=4173.932mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2155.792mil|Location2.X=2167.042mil|Location1.Y=4162.682mil|Location2.Y=4173.932mil|Absolute=True">Clearance Constraint: (0.246mm &lt; 0.254mm) Between Track (29.274mm,80.725mm)(29.6mm,80.725mm) on Top Layer And Track (29.467mm,80.192mm)(29.5mm,80.225mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2161.832mil|Location2.X=2180.014mil|Location1.Y=4181.875mil|Location2.Y=4193.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2161.832mil|Location2.X=2180.014mil|Location1.Y=4181.875mil|Location2.Y=4193.125mil|Absolute=True">Clearance Constraint: (0.233mm &lt; 0.254mm) Between Track (29.274mm,80.725mm)(29.6mm,80.725mm) on Top Layer And Track (29.67mm,81.237mm)(29.707mm,81.2mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2161.832mil|Location2.X=2180.014mil|Location1.Y=4181.875mil|Location2.Y=4193.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2161.832mil|Location2.X=2180.014mil|Location1.Y=4181.875mil|Location2.Y=4193.125mil|Absolute=True">Clearance Constraint: (0.233mm &lt; 0.254mm) Between Track (29.274mm,80.725mm)(29.6mm,80.725mm) on Top Layer And Track (29.707mm,81.2mm)(29.85mm,81.2mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2377.203mil|Location2.X=2388.453mil|Location1.Y=4201.068mil|Location2.Y=4212.318mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2377.203mil|Location2.X=2388.453mil|Location1.Y=4201.068mil|Location2.Y=4212.318mil|Absolute=True">Clearance Constraint: (0.246mm &lt; 0.254mm) Between Track (34.36mm,81.7mm)(35.124mm,81.7mm) on Top Layer And Track (34.85mm,81.2mm)(36.495mm,81.2mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2377.203mil|Location2.X=2388.453mil|Location1.Y=4201.068mil|Location2.Y=4212.318mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\aiman\Downloads\PDB_BOB\PDB_BOB\PDB_BOB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2377.203mil|Location2.X=2388.453mil|Location1.Y=4201.068mil|Location2.Y=4212.318mil|Absolute=True">Clearance Constraint: (0.246mm &lt; 0.254mm) Between Track (34.85mm,81.2mm)(36.495mm,81.2mm) on Top Layer And Track (35.124mm,81.7mm)(35.8mm,82.376mm) on Top Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

@@ -1,0 +1,4 @@
+Added Pin To Net: NetName=12VIN_PROT Pin=J201-1
+Added Pin To Net: NetName=GND Pin=J201-2
+Added Member To Class: ClassName=Protection Circuit Member=Component J200 691137710002
+Added Member To Class: ClassName=Protection Circuit Member=Component J201 691137710002

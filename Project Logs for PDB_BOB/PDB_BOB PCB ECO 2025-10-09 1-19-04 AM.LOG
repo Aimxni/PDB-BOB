@@ -1,0 +1,11 @@
+Change Component Footprint: Designator=P101 Old Footprint=TE_640457-4 New Footprint=JST-S4B-XH-A(LF)(SN)_V
+Change Component Comment : Designator=P101 Old Comment=640457-4 New Comment=S4B-XH-A(LF)(SN)
+Change Managed Component Library Link : Designator=P101 Old VaultGUID= New VaultGUID=B7D15EC3-160A-466F-A46C-7801FE6295A7 Old ItemGUID= New ItemGUID=ED06A17E-5633-4B23-84AD-A0CFE1C3F911 Old RevisionGUID= New RevisionGUID=CC1DB407-C97D-41FC-A46B-C9A79C47DF76
+Change component parameters: Designator = "P101" ("P101"); Footprint = "TE_640457-4"; UniqueID = "\GVXCXQJL" ("\GVXCXQJL")
+Change component parameters (AddParameter): Name = "ComponentLink1Description"; Value = "Manufacturer URL"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "ComponentLink1URL"; Value = "http://www.jst.com/home2.html"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "ComponentLink2Description"; Value = "Datasheet"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "ComponentLink2URL"; Value = "http://www.jst-mfg.com/product/pdf/eng/eXH.pdf"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "DatasheetVersion"; Value = "May-16"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "PackageDescription"; Value = "Male Header, Pitch 2.5 mm, 1 x 4 Position, Height 6.1 mm, Tail Length 3.4 mm"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "PackageReference"; Value = "S4B-XH-A(LF)(SN)"; VariantName = "[No Variations]"

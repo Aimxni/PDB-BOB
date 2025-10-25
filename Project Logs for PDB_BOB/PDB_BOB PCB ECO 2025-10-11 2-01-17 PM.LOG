@@ -1,0 +1,6 @@
+Removed Pin From Net: NetName=GND Pin=J301-1
+Removed Pin From Net: NetName=T1(ADC) Pin=J301-2
+Removed Pin From Net: NetName=GND Pin=J302-1
+Removed Pin From Net: NetName=T2(ADC) Pin=J302-2
+Removed Member From Class: ClassName=Biasing Circuit Member=J301
+Removed Member From Class: ClassName=Biasing Circuit Member=J302

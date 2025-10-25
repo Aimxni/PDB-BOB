@@ -1,0 +1,20 @@
+Add component: Footprint Not Found JST-S2B-XH-A(LF)(SN)_V
+Add component: Footprint Not Found JST-S2B-XH-A(LF)(SN)_V
+Add component: Footprint Not Found 61900319521
+Add component: Footprint Not Found RESC1005X40X25ML05T05
+Add component: Footprint Not Found RESC1005X40X25ML05T05
+Add Pin To Net: Unknown Pin: Pin J2-1
+Add Pin To Net: Unknown Pin: Pin J2-2
+Add Pin To Net: Unknown Pin: Pin J11-1
+Add Pin To Net: Unknown Pin: Pin J11-2
+Add Pin To Net: Unknown Pin: Pin P1-1
+Add Pin To Net: Unknown Pin: Pin P1-2
+Add Pin To Net: Unknown Pin: Pin P1-3
+Add Pin To Net: Unknown Pin: Pin R9-2
+Add Pin To Net: Unknown Pin: Pin R10-2
+Add Net: Net with name "3V3" already exists
+Add Class Member: Failed to add class member : Component J2 S2B-XH-A(LF)(SN)
+Add Class Member: Failed to add class member : Component J11 S2B-XH-A(LF)(SN)
+Add Class Member: Failed to add class member : Component P1 61900319521
+Add Class Member: Failed to add class member : Component R9 Resistor 10k +/-1% 0402 63 mW
+Add Class Member: Failed to add class member : Component R10 Resistor 10k +/-1% 0402 63 mW

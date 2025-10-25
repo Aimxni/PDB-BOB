@@ -1,0 +1,20 @@
+Change Component Description : Designator=J4 Old Description=Header Friction Lock MTA-100 9 250 VAC Polyester Tin Copper Alloy Tin New Description=Header Friction Lock MTA-100 9 250 VAC Polyester Tin Copper Alloy Tin | TE Connectivity 640456-9
+Add component: Footprint Not Found JST-S2B-XH-A(LF)(SN)_V
+Add component: Footprint Not Found JST-S2B-XH-A(LF)(SN)_V
+Add component: Footprint Not Found 61900319521
+Add component: Footprint Not Found RESC1005X40X25ML05T05
+Add component: Footprint Not Found RESC1005X40X25ML05T05
+Add Pin To Net: Unknown Pin: Pin J2-1
+Add Pin To Net: Unknown Pin: Pin J2-2
+Add Pin To Net: Unknown Pin: Pin J11-1
+Add Pin To Net: Unknown Pin: Pin J11-2
+Add Pin To Net: Unknown Pin: Pin P1-1
+Add Pin To Net: Unknown Pin: Pin P1-2
+Add Pin To Net: Unknown Pin: Pin P1-3
+Add Pin To Net: Unknown Pin: Pin R9-2
+Add Pin To Net: Unknown Pin: Pin R10-2
+Add Net: Net with name "3V3" already exists
+Added Class: Name=Voltage_Divider
+Added Member To Class: ClassName=PDB_BOB Member=Component J1 CN9 CONN HDR 30POS
+Added Member To Class: ClassName=PDB_BOB Member=Component J4 640456-9
+Add Class Member: Failed to add class member : Component P1 61900319521
